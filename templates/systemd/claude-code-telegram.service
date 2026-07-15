@@ -1,0 +1,25 @@
+[Unit]
+Description=Claude Code Telegram Bot
+After=network-online.target claudetelegram-adapter.service
+Wants=network-online.target
+Requires=claudetelegram-adapter.service
+
+[Service]
+Type=simple
+User=claude-bot
+Group=claude-bot
+WorkingDirectory=/srv/claude-code-telegram
+Environment=HOME=/srv/claude-bot
+Environment=PATH=/srv/claude-bot/.local/bin:/usr/local/bin:/usr/bin:/bin
+EnvironmentFile=/etc/claude-code-telegram.env
+ExecStart=/srv/claude-bot/.local/bin/claude-telegram-bot
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/srv/claude-code-telegram /srv/claude-bot /srv/claude-bot/workspaces
+
+[Install]
+WantedBy=multi-user.target

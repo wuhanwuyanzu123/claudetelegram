@@ -1,0 +1,22 @@
+[Unit]
+Description=Claude Messages to OpenAI Chat Adapter
+After=network-online.target local-openai-gateway.service
+Wants=network-online.target
+Requires=local-openai-gateway.service
+
+[Service]
+Type=simple
+User=root
+Group=root
+EnvironmentFile=/etc/claudetelegram-adapter.env
+ExecStart=/usr/bin/python3 /srv/claude-openai-adapter/anthropic_messages_adapter.py
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/srv/claude-openai-adapter
+
+[Install]
+WantedBy=multi-user.target
